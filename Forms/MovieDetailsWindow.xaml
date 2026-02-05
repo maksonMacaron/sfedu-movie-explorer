@@ -1,0 +1,42 @@
+﻿<Window x:Class="MovieExplorer.Forms.MovieDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Movie details" Height="650" Width="900"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Status -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Loading..." Visibility="{Binding LoadingVisibility}" Margin="0,0,16,0"/>
+            <TextBlock Text="{Binding ErrorMessage}" />
+        </StackPanel>
+
+        <!-- Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="230"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" BorderBrush="#DDD" BorderThickness="1" Padding="6">
+                <Image Source="{Binding PosterUrl}" Width="210" Height="310" Stretch="UniformToFill"/>
+            </Border>
+
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding TitleText}" />
+                    <TextBlock Margin="0,8,0,0" Text="{Binding MetaText}" />
+                    <TextBlock Margin="0,6,0,0" Text="{Binding PeopleText}" />
+                    <TextBlock Margin="0,10,0,0" FontWeight="SemiBold" Text="Plot:" />
+                    <TextBlock TextWrapping="Wrap" Text="{Binding PlotText}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
